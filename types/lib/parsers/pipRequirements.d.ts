@@ -1,4 +1,17 @@
 /**
+ * Join the lines that end in a backslash, the way pip does: the backslashes
+ * at the ends are dropped and nothing is put between the parts. A comment
+ * line ends a continuation.
+ *
+ * @param {string[]} lines Physical lines
+ * @returns {{number: number, text: string}[]} Logical lines with the number
+ *   of their first physical line
+ */
+export declare function joinContinuations(lines: string[]): {
+    number: number;
+    text: string;
+}[];
+/**
  * Find what in a requirements file would make pip build code of the scanned
  * project: an editable install, a local directory or archive, a source
  * archive or version control URL, any URL or path that is not a wheel, or an
